@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./output.css" rel="stylesheet">
+    <title>Lane racing</title>
+</head>
+<body class="min-h-screen flex items-center justify-center overflow-hidden">
+
+
+
+  <div class="relative z-10 flex flex-col items-center gap-3">
+
+    <!-- Title or name of the game -->
+    <h1 class="font-black text-3xl text-white select-none uppercase">
+      Lane Racing
+    </h1>
+
+
+    <!-- HUD -->
+    <div class="flex justify-between items-center w-[300px] px-5 py-2.5 rounded-md
+                bg-white/[0.025] border border-gray-300">
+
+
+      <div class="text-center min-w-[70px]">
+        <p class="text-[9px] tracking-wider text-white mb-0.5">SCORE</p>
+        <p id="scoreDisplay" class="font-bold text-xl text-white">0</p>
+      </div>
+
+
+      <div class="w-px h-6 bg-white"></div>
+      <div class="text-center min-w-[70px]">
+        <p class="text-[9px] tracking-wider text-white mb-0.5">SPEED</p>
+        <p id="speedDisplay" class="font-bold text-xl text-white">1.0x</p>
+      </div>
+
+
+      <!-- FOR BORDER -->
+      <div class="w-px h-6 bg-white"></div>
+
+
+      <div class="text-center min-w-[70px]">
+        <p class="text-[9px] tracking-wider text-white mb-0.5">BEST SCORE</p>
+        <p id="bestDisplay" class="font-bold text-xl text-yellow-500">0</p>
+      </div>
+
+
+    </div>
+
+
+    <!-- Canvas OR MAin screen Sizee -->
+
+    <div class="relative rounded-md overflow-hidden canvas-shadow" id="canvasWrap">
+      <canvas id="gameCanvas" width="300" height="500" class="block cursor-pointer"></canvas>
+
+
+
+      <!-- Overlay text thoda important portion we will see this in js -->
+      <div id="overlay" class="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-slate-950/80 backdrop-blur-[3px]">
+
+        <div id="overlayTitle"
+             class="font-black text-4xl tracking-wide text-white neon-glow">
+          Lane Racing
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <p id="overlaySub"
+             class="text-xs tracking-[3px] text-white/40 uppercase animate-blink">
+            PRESS SPACE  START
+          </p>
+        </div>
+
+        <!-- Crash score - hidden and will show in js -->
+        <div id="crashScoreBox" class="hidden flex-col items-center gap-1">
+          <p class="text-[10px] tracking-[2px] text-white/30 uppercase">Your Score</p>
+          <p id="crashScoreVal" class="font-bold text-3xl text-white"></p>
+        </div>
+
+      </div>
+    </div>
+
+
+  </div>
+</body>
+</html>
